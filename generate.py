@@ -43,8 +43,9 @@ def getTheme(current):
     SPACE_SHIT = ["outer space", "planets", "astronauts"]
     WINTER = ["a snowy cabin at night", "a frozen lake with skaters", "a snowy village street", "a snowy forest", "a snow hare", "a snowman", "several snowflake patterns"]
     THANKSGIVING = ["thanksgiving", "an autumn forest", "a pattern of autumn leaves"]
+    NEW_YEARS = ["fireworks exploding over a city skyline at midnight", "fireworks reflected in a calm lake at night", "champagne glasses clinking with gold confetti falling", "sparklers glowing in the dark", "gold and silver balloons with streamers and confetti", "a glittering disco ball scattering light across a party", "a cozy living room decorated for a new year's eve party", "party hats and noisemakers on a table after midnight", "the first sunrise of the new year over snowy mountains", "paper lanterns floating into a starry night sky"]
     THEMES = [
-        "new years",            "the northern lights",
+        rand(NEW_YEARS),        "the northern lights",
         "valentine's day",      "mardi gras",
         "st patrick's day",     "easter",
         "florals",              "forests",         # forests is for earth day without it being literally just text that says "earth day" in a cool font or smth
