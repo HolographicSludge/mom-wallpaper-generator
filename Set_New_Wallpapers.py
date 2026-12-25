@@ -57,8 +57,8 @@ if getattr(sys, "frozen", False):
     WORKING_DIR = Path(sys.executable).parent
 else:
     WORKING_DIR = Path(__file__).resolve().parent
-SUBDIR = WORKING_DIR / "images"                 # the folder the slideshow shows. ONLY wallpapers go in here
-DOWNLOAD_DIR = WORKING_DIR / "images_download"  # temp folder, so a failed download never wipes the current wallpapers
+SUBDIR = WORKING_DIR / "wallpapers"                  # the folder the slideshow shows. ONLY wallpapers go in here
+DOWNLOAD_DIR = WORKING_DIR / "download_in_progress"  # temp folder, so a failed download never wipes the current wallpapers
 NUM_IMAGES = 10           # MUST match NUM_IMAGES in generate.py
 SLIDESHOW_INTERVAL = 10   # time in minutes
 BASE_URL = "https://raw.githubusercontent.com/HolographicSludge/mom-wallpaper-generator/images"
@@ -122,6 +122,7 @@ def setWallpaperSlideshow(folderPath, interval):
         # 3. Set the slideshow, its timing, and show the first image now
         wallpaper.SetSlideshow(item_array)
         wallpaper.SetSlideshowOptions(DSO_SHUFFLEIMAGES, interval*60*1000)   # use 0 instead of DSO_SHUFFLEIMAGES for no shuffle
+        time.sleep(5)                                                        # give Windows time to read the folder
         wallpaper.AdvanceSlideshow(None, DSD_FORWARD)                        # None = all monitors
 
     except Exception as e:
