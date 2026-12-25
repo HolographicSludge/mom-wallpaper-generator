@@ -129,16 +129,16 @@ def setWallpaperSlideshow(folderPath, interval):
 
 
 def main():
-    p = period()
+    periodNum = period()
 
     # this period's wallpapers are already here, nothing to do
-    if (SUBDIR / f"{p}_00.jpg").is_file():
+    if (SUBDIR / f"{periodNum}_00.jpg").is_file():
         return
 
     # download the new images, retrying in case the internet isn't connected yet
     for attempt in range(1, DOWNLOAD_TRIES + 1):
         try:
-            downloadImages(p)
+            downloadImages(periodNum)
             break
         except Exception as e:
             if attempt == DOWNLOAD_TRIES:
